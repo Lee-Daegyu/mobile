@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'Haan YGodic 250';
+    src: local('Haan YGodic 250'), local('HaanYGodic25'),
+        url('./HaanYGodic25.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
