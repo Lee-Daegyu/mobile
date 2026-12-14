@@ -1,0 +1,258 @@
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+:root {
+  --border-color: #B1B8BE;
+  --point-color: #063a74;
+  --hover-color: #EEF2F7;
+  --nav-size: 40px;
+  --fade-size: 48px;
+}
+
+*:focus-visible {
+  outline: 2px solid rgba(36, 107, 235, 0.8);
+}
+
+.scroll-dev {
+  padding-block: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.scroll-lead {
+  font-size: 16px;
+  color: #444;
+}
+.scroll-lead code {
+  font-size: 0.92em;
+}
+
+.scroll-case {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #EEE;
+  border-radius: 20px;
+  padding: 20px;
+}
+.scroll-case-header {
+  margin-bottom: 4px;
+}
+.scroll-case-tit {
+  font-size: 24px;
+  font-weight: 700;
+}
+.scroll-case-header p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #555;
+}
+.scroll-case code {
+  font-size: 0.92em;
+}
+
+.scroll-box {
+  display: flex;
+  max-width: 640px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.scroll-list {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  transition: --fade-start 0.2s, --fade-end 0.2s;
+}
+.scroll-list::-webkit-scrollbar {
+  display: none;
+}
+.overflow-y .scroll-list {
+  overflow-y: hidden;
+}
+.scroll-list li {
+  flex-shrink: 0;
+}
+.scroll-list a, .scroll-list button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8em;
+  padding: 0.8em 1.1em;
+  font-size: 18px;
+  white-space: nowrap;
+  outline-offset: -2px;
+}
+.scroll-list a:hover, .scroll-list button:hover {
+  background: var(--hover-color);
+}
+.scroll-list a.is-clicked, .scroll-list button.is-clicked {
+  background: var(--point-color);
+  color: #FFF;
+}
+.scroll-list a.active, .scroll-list button.active {
+  background: var(--point-color);
+  color: #FFF;
+}
+.scroll-list.is-large a {
+  font-size: 24px;
+}
+
+.scroll-box.is-scroll:not(.is-scroll-start) .scroll-list,
+.scroll-list.is-scroll:not(.is-scroll-start) {
+  --fade-start: var(--fade-size);
+}
+
+.scroll-box.is-scroll:not(.is-scroll-end) .scroll-list,
+.scroll-list.is-scroll:not(.is-scroll-end) {
+  --fade-end: var(--fade-size);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-box:is(.is-scroll, .is-scroll-x, .is-scroll-y) .scroll-list,
+  .scroll-list.is-scroll {
+    cursor: grab;
+  }
+}
+.scroll-box.is-scroll-dragging .scroll-list,
+.scroll-list.is-scroll-dragging {
+  cursor: grabbing;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.scroll-box.is-scroll-dragging .scroll-list *,
+.scroll-list.is-scroll-dragging * {
+  cursor: inherit;
+}
+
+.scroll-nav {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nav-size);
+  color: #1A1A1A;
+}
+.scroll-nav::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+}
+.scroll-nav.prev::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+.scroll-nav.next::before {
+  transform: translateX(-2px) rotate(45deg);
+}
+.scroll-nav:hover:not(:disabled) {
+  background: var(--hover-color);
+}
+.scroll-nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.scroll-box:not(.is-scroll, .is-scroll-x, .is-scroll-y) .scroll-nav {
+  display: none;
+}
+
+.scroll-box.is-vertical {
+  flex-direction: column;
+  max-width: 320px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.scroll-box.is-vertical .scroll-list {
+  flex: none;
+  flex-direction: column;
+  max-height: 240px;
+  overflow: hidden auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.scroll-box.is-vertical .scroll-nav {
+  width: auto;
+  height: 32px;
+}
+.scroll-box.is-vertical .prev::before {
+  transform: translateY(2px) rotate(-45deg);
+}
+.scroll-box.is-vertical .next::before {
+  transform: translateY(-2px) rotate(135deg);
+}
+
+.scroll-box.is-both {
+  max-width: 480px;
+}
+.scroll-box.is-both .scroll-list {
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+  display: grid;
+  grid-template-columns: repeat(6, max-content);
+  max-height: 160px;
+  overflow: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent), linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent), linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+  -webkit-mask-composite: source-in, xor;
+          mask-composite: intersect;
+  transition: --fade-start 0.2s, --fade-end 0.2s, --fade-top 0.2s, --fade-bottom 0.2s;
+}
+.scroll-box.is-both.is-scroll-x:not(.is-scroll-x-start) .scroll-list {
+  --fade-start: var(--fade-size);
+}
+.scroll-box.is-both.is-scroll-x:not(.is-scroll-x-end) .scroll-list {
+  --fade-end: var(--fade-size);
+}
+.scroll-box.is-both.is-scroll-y:not(.is-scroll-y-start) .scroll-list {
+  --fade-top: var(--fade-size);
+}
+.scroll-box.is-both.is-scroll-y:not(.is-scroll-y-end) .scroll-list {
+  --fade-bottom: var(--fade-size);
+}
+
+.scroll-status {
+  font-family: monospace;
+  font-size: 13px;
+  color: #555;
+}
+
+.scroll-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.scroll-controls button {
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+}
+.scroll-controls button:hover {
+  background: var(--hover-color);
+}/*# sourceMappingURL=style.css.map */

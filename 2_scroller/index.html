@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>index</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./scroller.js"></script>
+  <script src="../3_tab/tabs.js"></script>
+  <script defer src="/js/common.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+
+<body>
+
+<section class="section">
+  <div class="layout scroll-dev">
+
+    <p class="scroll-lead"><code>Scroller</code> 프로토타입 테스트. 목록 아래 상태 줄에 루트 클래스, 버튼 <code>disabled</code>, 스크롤 위치, 마지막 이동량이 표시된다. 링크를 클릭하면 잠깐 칠해지고, 드래그한 뒤에는 칠해지지 않아야 한다. 인스턴스는 콘솔의 <code>tools</code>, <code>bothTool</code>, <code>selfTool</code>로 볼 수 있다.</p>
+
+    <article class="scroll-case" data-tabs>
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">탭 + initialEl</h2>
+        <p>첫 로딩 때 <code>initialEl: '.active'</code>로 활성 탭을 가운데에 맞춘다. 탭 버튼은 <code>li</code> 안에 있어 <code>scrollEl</code>의 직계 자식이 아니다.</p>
+      </header>
+      <div class="scroll-box tab-case" data-scroller>
+        <button type="button" class="scroll-nav prev" aria-label="이전"></button>
+        <ul class="scroll-list" role="tablist">
+          <li><button type="button" data-tab-key="1">개요</button></li>
+          <li><button type="button" data-tab-key="2">공지사항</button></li>
+          <li><button type="button" data-tab-key="3">보도자료</button></li>
+          <li><button type="button" data-tab-key="4">채용정보</button></li>
+          <li><button type="button" data-tab-key="5">정보공개</button></li>
+          <li><button type="button" class="active" data-tab-key="6">자주 묻는 질문</button></li>
+          <li><button type="button" data-tab-key="7">민원안내</button></li>
+          <li><button type="button" data-tab-key="8">관련 사이트</button></li>
+          <li><button type="button" data-tab-key="9">오시는 길</button></li>
+          <li><button type="button" data-tab-key="10">개인정보처리방침</button></li>
+          <li><button type="button" data-tab-key="11">사이트맵</button></li>
+          <li><button type="button" data-tab-key="12">자료실</button></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="다음"></button>
+      </div>
+      <div class="panel-list">
+        <div data-tab-key="1">개요</div>
+        <div data-tab-key="2">공지사항</div>
+        <div data-tab-key="3">보도자료</div>
+        <div data-tab-key="4">채용정보</div>
+        <div data-tab-key="5">정보공개</div>
+        <div class="active" data-tab-key="6">자주 묻는 질문</div>
+        <div data-tab-key="7">민원안내</div>
+        <div data-tab-key="8">관련 사이트</div>
+        <div data-tab-key="9">오시는 길</div>
+        <div data-tab-key="10">개인정보처리방침</div>
+        <div data-tab-key="11">사이트맵</div>
+        <div data-tab-key="12">자료실</div>
+      </div>
+    </article>
+
+    <article class="scroll-case">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">가로</h2>
+        <p>버튼, 마우스 드래그, 넘친 쪽 페이드.</p>
+      </header>
+      <div class="scroll-box" data-scroller>
+        <button type="button" class="scroll-nav prev" aria-label="이전"></button>
+        <ul class="scroll-list">
+          <li><a href="#">개요</a></li>
+          <li><a href="#">공지사항</a></li>
+          <li><a href="#">보도자료</a></li>
+          <li><a href="#">채용정보</a></li>
+          <li><a href="#">정보공개</a></li>
+          <li><a href="#">자주 묻는 질문</a></li>
+          <li><a href="#">민원안내</a></li>
+          <li><a href="#">관련 사이트</a></li>
+          <li><a href="#">오시는 길</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+          <li><a href="#">사이트맵</a></li>
+          <li><a href="#">자료실</a></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="다음"></button>
+      </div>
+    </article>
+
+    <article class="scroll-case overflow-y">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">가로 overflow-y:hidden</h2>
+        <p>버튼, 마우스 드래그, 넘친 쪽 페이드.</p>
+      </header>
+      <div class="scroll-box" data-scroller>
+        <button type="button" class="scroll-nav prev" aria-label="이전"></button>
+        <ul class="scroll-list">
+          <li><a href="#">개요</a></li>
+          <li><a href="#">공지사항</a></li>
+          <li><a href="#">보도자료</a></li>
+          <li><a href="#">채용정보</a></li>
+          <li><a href="#">정보공개</a></li>
+          <li><a href="#">자주 묻는 질문</a></li>
+          <li><a href="#">민원안내</a></li>
+          <li><a href="#">관련 사이트</a></li>
+          <li><a href="#">오시는 길</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+          <li><a href="#">사이트맵</a></li>
+          <li><a href="#">자료실</a></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="다음"></button>
+      </div>
+    </article>
+
+    <article class="scroll-case">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">세로</h2>
+        <p>세로로만 넘친다. 상태 클래스 이름은 가로와 같고, 페이드와 버튼 방향은 CSS가 <code>.is-vertical</code>로 정한다.</p>
+      </header>
+      <div class="scroll-box is-vertical" data-scroller>
+        <button type="button" class="scroll-nav prev" aria-label="위로"></button>
+        <ul class="scroll-list">
+          <li><a href="#">개요</a></li>
+          <li><a href="#">공지사항</a></li>
+          <li><a href="#">보도자료</a></li>
+          <li><a href="#">채용정보</a></li>
+          <li><a href="#">정보공개</a></li>
+          <li><a href="#">자주 묻는 질문</a></li>
+          <li><a href="#">민원안내</a></li>
+          <li><a href="#">관련 사이트</a></li>
+          <li><a href="#">오시는 길</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+          <li><a href="#">사이트맵</a></li>
+          <li><a href="#">자료실</a></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="아래로"></button>
+      </div>
+    </article>
+
+    <article class="scroll-case">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">direction: 'both'</h2>
+        <p>가로·세로가 모두 넘친다. 상태 클래스는 축마다 <code>is-scroll-x-*</code>, <code>is-scroll-y-*</code>로 따로 붙고, 드래그와 포커스 이동은 두 축을 함께 움직인다. 이전·다음 버튼은 x축을 따른다.</p>
+      </header>
+      <div class="scroll-box is-both" id="scroll-both">
+        <button type="button" class="scroll-nav prev" aria-label="이전"></button>
+        <ul class="scroll-list">
+          <li><a href="#">개요</a></li>
+          <li><a href="#">공지사항</a></li>
+          <li><a href="#">보도자료</a></li>
+          <li><a href="#">채용정보</a></li>
+          <li><a href="#">정보공개</a></li>
+          <li><a href="#">자주 묻는 질문</a></li>
+          <li><a href="#">민원안내</a></li>
+          <li><a href="#">관련 사이트</a></li>
+          <li><a href="#">오시는 길</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+          <li><a href="#">사이트맵</a></li>
+          <li><a href="#">자료실</a></li>
+          <li><a href="#">항목 13</a></li>
+          <li><a href="#">항목 14</a></li>
+          <li><a href="#">항목 15</a></li>
+          <li><a href="#">항목 16</a></li>
+          <li><a href="#">항목 17</a></li>
+          <li><a href="#">항목 18</a></li>
+          <li><a href="#">항목 19</a></li>
+          <li><a href="#">항목 20</a></li>
+          <li><a href="#">항목 21</a></li>
+          <li><a href="#">항목 22</a></li>
+          <li><a href="#">항목 23</a></li>
+          <li><a href="#">항목 24</a></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="다음"></button>
+      </div>
+    </article>
+
+    <article class="scroll-case">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">to()</h2>
+        <p><code>instance.to(target)</code>는 <code>scrollEl</code> 안 요소를 가운데로 smooth 스크롤한다. 선택자는 <code>scrollEl</code> 안에서 찾고, <code>li</code> 안의 링크처럼 직계 자식이 아니어도 된다.</p>
+      </header>
+      <div class="scroll-controls">
+        <button type="button" data-to="li:first-child a">to('li:first-child a')</button>
+        <button type="button" data-to="li:nth-child(6) a">to('li:nth-child(6) a')</button>
+        <button type="button" data-to="li:last-child a">to('li:last-child a')</button>
+      </div>
+      <div class="scroll-box" id="scroll-to" data-scroller>
+        <button type="button" class="scroll-nav prev" aria-label="이전"></button>
+        <ul class="scroll-list">
+          <li><a href="#">개요</a></li>
+          <li><a href="#">공지사항</a></li>
+          <li><a href="#">보도자료</a></li>
+          <li><a href="#">채용정보</a></li>
+          <li><a href="#">정보공개</a></li>
+          <li><a href="#">자주 묻는 질문</a></li>
+          <li><a href="#">민원안내</a></li>
+          <li><a href="#">관련 사이트</a></li>
+          <li><a href="#">오시는 길</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+          <li><a href="#">사이트맵</a></li>
+          <li><a href="#">자료실</a></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="다음"></button>
+      </div>
+    </article>
+
+    <article class="scroll-case">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">scrollEl 생략</h2>
+        <p><code>scrollEl</code>을 넘기지 않으면 루트 자신이 스크롤 요소이고, 상태 클래스도 루트에 붙는다.</p>
+      </header>
+      <ul class="scroll-box scroll-list" id="scroll-self">
+        <li><a href="#">개요</a></li>
+        <li><a href="#">공지사항</a></li>
+        <li><a href="#">보도자료</a></li>
+        <li><a href="#">채용정보</a></li>
+        <li><a href="#">정보공개</a></li>
+        <li><a href="#">자주 묻는 질문</a></li>
+        <li><a href="#">민원안내</a></li>
+        <li><a href="#">관련 사이트</a></li>
+        <li><a href="#">오시는 길</a></li>
+        <li><a href="#">개인정보처리방침</a></li>
+        <li><a href="#">사이트맵</a></li>
+        <li><a href="#">자료실</a></li>
+      </ul>
+    </article>
+
+    <article class="scroll-case">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">넘침 없음</h2>
+        <p>루트에 상태 클래스가 없고, 두 버튼 모두 <code>disabled</code>다. 이 데모 CSS는 이때 버튼을 숨긴다.</p>
+      </header>
+      <div class="scroll-box" data-scroller>
+        <button type="button" class="scroll-nav prev" aria-label="이전"></button>
+        <ul class="scroll-list">
+          <li><a href="#">개요</a></li>
+          <li><a href="#">공지사항</a></li>
+          <li><a href="#">보도자료</a></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="다음"></button>
+      </div>
+    </article>
+
+    <article class="scroll-case">
+      <header class="scroll-case-header">
+        <h2 class="scroll-case-tit">update() / destroy()</h2>
+        <p>항목 추가·삭제는 크기 관찰로 잡히지 않으므로 <code>update()</code>를 눌러야 상태가 맞는다. 글자 크기 변경은 직계 자식 <code>ResizeObserver</code>로 자동 반영된다. <code>new Scroller()</code>은 이미 초기화된 루트면 기존 인스턴스를 반환한다.</p>
+      </header>
+      <div class="scroll-controls">
+        <button type="button" data-action="add">항목 추가</button>
+        <button type="button" data-action="remove">항목 삭제</button>
+        <button type="button" data-action="grow">글자 크기 변경</button>
+        <button type="button" data-action="update">update()</button>
+        <button type="button" data-action="destroy">destroy()</button>
+        <button type="button" data-action="create">new Scroller()</button>
+      </div>
+      <div class="scroll-box" id="scroll-manual" data-scroller>
+        <button type="button" class="scroll-nav prev" aria-label="이전"></button>
+        <ul class="scroll-list">
+          <li><a href="#">개요</a></li>
+          <li><a href="#">공지사항</a></li>
+          <li><a href="#">보도자료</a></li>
+        </ul>
+        <button type="button" class="scroll-nav next" aria-label="다음"></button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+</body>
+</html>
