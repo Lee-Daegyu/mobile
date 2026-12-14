@@ -46,7 +46,7 @@
 
   li { flex-shrink: 0; }
   a, button {
-    display: flex; align-items: center; justify-content: center; min-width: 8em; padding: .8em 1.1em; font-size: 18px; white-space: nowrap; outline-offset: -2px;
+    display: flex; align-items: center; justify-content: center; min-width: 8em; padding: .8em 1.1em; font-size: 18px; white-space: nowrap; outline-offset: -2px; letter-spacing: .02em; background: #f3f3f370;
     &:hover { background: var(--hover-color); }
     &.is-clicked { background: var(--point-color); color: #FFF; }
     &.active { background: var(--point-color); color: #FFF;}

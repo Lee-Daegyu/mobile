@@ -105,6 +105,8 @@
   font-size: 18px;
   white-space: nowrap;
   outline-offset: -2px;
+  letter-spacing: 0.02em;
+  background: rgba(243, 243, 243, 0.4392156863);
 }
 .scroll-list a:hover, .scroll-list button:hover {
   background: var(--hover-color);
